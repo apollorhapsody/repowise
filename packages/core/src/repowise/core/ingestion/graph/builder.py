@@ -714,6 +714,9 @@ class GraphBuilder(
         # packages don't read as disconnected files.
         self._resolve_jvm_same_package(ctx, progress=progress, scope=scope_set)
 
+        # --- Haxe same-package implicit references ---
+        self._resolve_haxe_same_package(progress=progress, scope=scope_set)
+
         # --- C# / VB.NET same-namespace implicit references ---
         # Both reference same-namespace types with no import directive, and
         # project-wide usings widen that; most .vb files declare no namespace

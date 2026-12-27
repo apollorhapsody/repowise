@@ -20,6 +20,7 @@ from .gdscript import resolve_gdscript_import
 from .generic import resolve_generic_import
 from .go import resolve_go_import
 from .haskell import resolve_haskell_import
+from .haxe import resolve_haxe_import
 from .html import resolve_html_asset
 from .java import resolve_java_import
 from .kotlin import resolve_kotlin_import
@@ -63,6 +64,7 @@ _RESOLVERS: dict[str, ResolverFn] = {
     # ``#import`` and ``#include`` name a header exactly as in C.
     "objectivec": resolve_cpp_import,
     "java": resolve_java_import,
+    "haxe": resolve_haxe_import,
     "kotlin": resolve_kotlin_import,
     "luau": resolve_luau_import,
     # res:// resolved against the nearest project.godot, not the repo root.

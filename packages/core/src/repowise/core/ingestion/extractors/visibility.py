@@ -783,6 +783,51 @@ def refine_java_visibility(def_node: Node) -> str:
 
 
 # ---------------------------------------------------------------------------
+# Haxe node-aware visibility refinement
+# ---------------------------------------------------------------------------
+
+
+def _haxe_owner(def_node: Node) -> Node | None:
+    """The declaration whose body holds *def_node*; ``None`` at module level."""
+    node = def_node.parent
+    while node is not None and node.type == "preprocessor_statement":
+        node = node.parent
+    if node is None or node.type == "module":
+        return None
+    return node.parent if node.type == "block" else node
+
+
+def _haxe_publishes_members(owner: Node) -> bool:
+    """Whether members of *owner* are public when they write no access."""
+    if owner.type in ("interface_declaration", "typedef_declaration", "structure_type"):
+        return True
+    if owner.type in ("enum_declaration", "enum_abstract_declaration"):
+        return True
+    if any(child.type == "extern" for child in owner.children):
+        return True
+    return any(
+        child.type == "metadata" and child.text == b"@:publicFields" for child in owner.children
+    )
+
+
+def refine_haxe_visibility(def_node: Node) -> str:
+    """Give a Haxe declaration the access it writes, else its scope's default.
+
+    An ``override`` keeps the access of what it overrides, which is not visible
+    from here, so it counts as public.
+    """
+    written = {child.type for child in def_node.children}
+    if "private" in written:
+        return "private"
+    if "public" in written or "override" in written:
+        return "public"
+    owner = _haxe_owner(def_node)
+    if owner is None or _haxe_publishes_members(owner):
+        return "public"
+    return "private"
+
+
+# ---------------------------------------------------------------------------
 # Rust node-aware visibility refinement
 # ---------------------------------------------------------------------------
 

@@ -37,6 +37,7 @@ from .go import SPEC as _GO
 from .godot_resource import SPEC as _GODOT_RESOURCE
 from .graphql import SPEC as _GRAPHQL
 from .haskell import SPEC as _HASKELL
+from .haxe import SPEC as _HAXE
 from .html import SPEC as _HTML
 from .java import SPEC as _JAVA
 from .javascript import SPEC as _JAVASCRIPT
@@ -100,6 +101,7 @@ ALL_SPECS: tuple[LanguageSpec, ...] = (
     _GO,
     _RUST,
     _JAVA,
+    _HAXE,
     # -----------------------------------------------------------------
     # Partial-tier languages (AST + some imports, gaps in calls/bindings)
     # -----------------------------------------------------------------

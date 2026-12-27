@@ -1229,6 +1229,26 @@ name, and a package's own sub wins over an import of the same name. Perl 5.38
 `class` blocks own their methods, but a `:isa(Parent)` attribute is not read as
 inheritance.
 
+### Haxe
+
+The grammar is `tree-sitter-haxe`, which has no release on PyPI and is not a
+dependency of repowise. Without it `.hx` files are not parsed; install it from
+its repository to turn Haxe on. It must be a build that has
+`binary_expression` and `enum_constructor` nodes.
+
+- **References without an import** (`languages/haxe_same_package.py`): the main
+  type of a module in the same package or a parent package, a module written
+  with its full path, and `import.hx`. These are `imports` edges with the
+  `same_package` hint. A sub-type is not visible this way.
+- **Visibility**: class and abstract members are private unless they say
+  otherwise. Interface, enum, anonymous structure and `extern` members are
+  public, as is an `override`, whose access comes from the base class.
+- **Entry points**: a file with `static function main` can be started by a
+  build's `-main`.
+- **Not covered**: conditional compilation is not evaluated, so every `#if`
+  branch counts. Macros and calls on a chained receiver (`a().b()`) are not
+  resolved. No complexity, performance or dataflow dialect.
+
 ### Known gaps per language
 
 - **Qt Linguist files.** A `.ts` file that opens with an XML declaration, a
