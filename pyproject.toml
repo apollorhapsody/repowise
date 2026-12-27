@@ -236,6 +236,8 @@ members = [
 [tool.uv.sources]
 # Built from source here, with no libraries: tests exercise the download path.
 repowise-grammars = { workspace = true }
+# No PyPI release. A git source is not published, so it is a dev dependency only.
+tree-sitter-haxe = { git = "https://github.com/apollorhapsody/tree-sitter-haxe", rev = "76ae31be78aa711772241af68cea52ef0fa8c10e" }
 
 [dependency-groups]
 dev = [
@@ -252,6 +254,8 @@ dev = [
     "httpx>=0.27,<1",
     # The litellm provider's tests.
     "litellm>=1.101.0,<2",
+    # The Haxe parser's tests.
+    "tree-sitter-haxe",
 ]
 
 # ---------------------------------------------------------------------------
