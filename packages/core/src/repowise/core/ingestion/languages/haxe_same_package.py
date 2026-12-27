@@ -48,6 +48,7 @@ def _without_comments(text: str) -> str:
 
 def _module_of(path: str, text: str) -> _Module:
     declared = _PACKAGE_RE.search(text)
+    # Every segment is kept: this is a package path, not a type name.
     package = tuple(declared.group(1).split(".")) if declared else ()
     folder = path.rpartition("/")[0]
     tail = "/".join(package)

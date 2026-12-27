@@ -1,7 +1,7 @@
 # Language Support
 
 Use this page to see what Repowise gives you for each language in your
-repository. **31 languages parsed to a full AST, 45 on the five-rung support ladder, and
+repository. **32 languages parsed to a full AST, 46 on the five-rung support ladder, and
 framework-aware edges where an ecosystem handler exists.** Every language lands
 on one rung, and the rung tells you which parts of the pipeline produce real
 output for it. Files in any other language still appear in the wiki and are
@@ -37,14 +37,14 @@ resolution and health markers are all static.
 | Tier | Languages | What you get |
 |------|-----------|--------------|
 | **Full** (16) | Python, TypeScript, JavaScript, Svelte, Vue, Astro, ArkTS, Java, Kotlin, Go, Rust, C++, C#, Scala, Ruby, Apex (Salesforce) | The whole pipeline: AST symbols, import resolution, a resolved call graph, heritage, docstrings, framework edges and code-health markers |
-| **Good** (13) | C, Swift, PHP, Dart, Object Pascal, COBOL, GDScript, VB.NET, Elixir, F#, Objective-C, Perl, Tcl | Everything above except the full health suite. Dart, Object Pascal and PHP get health markers; C, Swift, COBOL, F#, Objective-C, Perl and Tcl get the complexity-derived ones; the rest get none yet. Elixir and legacy PHP sit lower: Elixir gets symbols, calls and `alias` / `import` / `require` / `use` edges but no heritage and no Phoenix, OTP or Oban edges, and PHP `include` / `require` resolves only an unparenthesized literal path |
+| **Good** (14) | C, Swift, PHP, Dart, Object Pascal, COBOL, GDScript, VB.NET, Elixir, F#, Objective-C, Perl, Tcl, Haxe | Everything above except the full health suite. Dart, Object Pascal and PHP get health markers; C, Swift, COBOL, F#, Objective-C, Perl and Tcl get the complexity-derived ones; the rest get none yet. Elixir and legacy PHP sit lower: Elixir gets symbols, calls and `alias` / `import` / `require` / `use` edges but no heritage and no Phoenix, OTP or Oban edges, and PHP `include` / `require` resolves only an unparenthesized literal path |
 | **Partial** (2) | Luau / Roblox, Razor / Blazor | Luau: AST symbols and `require()` resolution (Rojo and `.luaurc` aware), no health markers. Razor: a component symbol per file, call edges from `@code` blocks and component tags, C# health markers, no import edges yet |
 | **Lightweight** (6) | Clojure, Haskell, Lean 4, Erlang, HTML, QML | A real file-to-file import graph, no symbol-level claims |
 | **Structural** (8) | R, Zig, Julia, Elm, OCaml, Crystal, Nim, D | Git history only: blame, hotspots, co-change. No AST parsing |
 
-Tree-sitter parsing covers the first three rungs: those are the **31 languages
+Tree-sitter parsing covers the first three rungs: those are the **32 languages
 parsed to a full AST**. The bottom two rungs come from git history and import
-extraction, and all five together make the **45** on the ladder.
+extraction, and all five together make the **46** on the ladder.
 
 [SQL / dbt](#sql--dbt) and [shell](#shell) sit outside the ladder, because
 neither fits a rung: SQL gets symbols and health markers but no call graph, and
@@ -84,6 +84,10 @@ falls through into, at low confidence and never deletion-ready. Apex dead-code
 findings are review-only, since the platform also reaches classes by name.
 Apex methods are judged too: a method is reported when no live Apex file,
 markup, flow, metadata record or project config names it.
+
+Haxe needs a grammar that does not install with repowise and is not on PyPI:
+install `tree-sitter-haxe` from its repository. Without it `.hx` files are not
+parsed. Haxe has no health markers yet.
 
 The COBOL, Apex, Perl, Tcl, SOQL and SOSL grammars come from the
 `repowise-grammars` wheel that installs with repowise, so nothing downloads at
