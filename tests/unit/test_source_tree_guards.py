@@ -815,6 +815,8 @@ _BARE_TYPE_KNOWN: dict[str, int] = {
     _PREFIX + "call_receiver_typing/__init__.py": 3,
     _PREFIX + "call_receiver_typing/go.py": 2,
     _PREFIX + "models.py": 1,
+    # Haxe package paths, split to walk the packages above; no part is dropped.
+    _PREFIX + "languages/haxe_same_package.py": 2,
     # Reads the head to decide whether taking a bare name is safe at all: a
     # qualifier that is a type rather than a package must not be discarded.
     # It guards the shared helper and then calls it, so it asks the opposite

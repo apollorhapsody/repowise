@@ -252,6 +252,30 @@ LANGUAGE_CONFIGS: dict[str, LanguageConfig] = {
         declaration_node_types=frozenset({"function_signature_item"}),
         reference_call_node_types=frozenset({"macro_invocation"}),
     ),
+    "haxe": LanguageConfig(
+        symbol_node_types={
+            "class_declaration": "class",
+            "interface_declaration": "interface",
+            "enum_declaration": "enum",
+            "enum_abstract_declaration": "enum",
+            "abstract_declaration": "class",
+            "typedef_declaration": "type_alias",
+            "function_declaration": "function",
+            "enum_constructor": "constant",
+        },
+        import_node_types=["import_statement", "using_statement"],
+        export_node_types=[],
+        visibility_fn=public_by_default,
+        parent_class_types=frozenset(
+            {
+                "class_declaration",
+                "interface_declaration",
+                "enum_declaration",
+                "enum_abstract_declaration",
+                "abstract_declaration",
+            }
+        ),
+    ),
     "java": LanguageConfig(
         import_extractor=JVM_IMPORTS,
         symbol_node_types={

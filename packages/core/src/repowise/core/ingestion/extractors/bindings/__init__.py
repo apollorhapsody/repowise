@@ -25,6 +25,7 @@ from .cpp import extract_cpp_bindings
 from .csharp import extract_csharp_bindings
 from .dart import extract_dart_bindings
 from .go import extract_go_bindings
+from .haxe import extract_haxe_bindings
 from .java import extract_java_bindings
 from .kotlin import extract_kotlin_bindings
 from .perl import extract_perl_bindings
@@ -48,6 +49,7 @@ _DISPATCH: dict[str, Callable[[Node, str], tuple[list[str], list[NamedBinding]]]
     "go": extract_go_bindings,
     "rust": extract_rust_bindings,
     "java": extract_java_bindings,
+    "haxe": extract_haxe_bindings,
     "cpp": extract_cpp_bindings,
     "c": extract_cpp_bindings,
     "kotlin": extract_kotlin_bindings,

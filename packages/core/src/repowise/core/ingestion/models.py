@@ -58,6 +58,7 @@ LanguageTag = Literal[
     "erlang",
     "clojure",
     "haskell",
+    "haxe",
     "lean",
     "ocaml",
     "fsharp",

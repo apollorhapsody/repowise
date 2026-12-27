@@ -203,6 +203,31 @@ class ResolveMixin:
                 if callable(done):
                     done(phase)
 
+    def _resolve_haxe_same_package(
+        self, progress: Any | None = None, scope: frozenset[str] | None = None
+    ) -> None:
+        """Emit ``imports`` edges for Haxe references that need no import."""
+        from ..languages.haxe_same_package import resolve_haxe_same_package_refs
+        from ..languages.scope_scan import collect_source_texts
+
+        texts = collect_source_texts(self._parsed_files, ("haxe",), self._source_map)
+        if not texts:
+            return
+
+        phase = "graph.haxe_same_package"
+        if progress:
+            progress.on_phase_start(phase, None)
+        try:
+            added = resolve_haxe_same_package_refs(self._graph, texts, scope)
+            log.info("same_package_edges", language="haxe", added=added)
+        except Exception as exc:
+            log.warning("haxe_same_package_failed", error=str(exc))
+        finally:
+            if progress:
+                done = getattr(progress, "on_phase_done", None)
+                if callable(done):
+                    done(phase)
+
     def _resolve_dotnet_same_namespace(
         self, ctx: Any, progress: Any | None = None, scope: frozenset[str] | None = None
     ) -> None:

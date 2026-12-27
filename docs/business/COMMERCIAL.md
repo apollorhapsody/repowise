@@ -42,7 +42,7 @@ scale, in a regulated or security-sensitive environment**:
 All of the following ship in `pip install repowise` today, free for internal use.
 
 - **[Five intelligence layers](../layers/INTELLIGENCE_LAYERS.md)**: Graph
-  (tree-sitter AST across 31 languages, two-tier dependency graph, call
+  (tree-sitter AST across 32 languages, two-tier dependency graph, call
   resolution, heritage extraction, Leiden communities, PageRank / betweenness /
   SCC), Git (hotspots, ownership, co-change pairs, bus factor, significant
   commits, contributor profiles, module health), Documentation (a wiki page per
@@ -117,16 +117,16 @@ All of the following ship in `pip install repowise` today, free for internal use
 
 ## 3. First-class language coverage
 
-Repowise parses **31 languages to a full AST** and places **45 on a five-rung
+Repowise parses **32 languages to a full AST** and places **46 on a five-rung
 ladder**, so "do you support X" gets the rung as its answer rather than a yes or a
 no. Both numbers matter and neither is worth quoting alone.
 
-The 31 are the top three rungs. At **Full tier sit 16** (Python, TypeScript,
+The 32 are the top three rungs. At **Full tier sit 16** (Python, TypeScript,
 JavaScript, Svelte, Vue, Astro, ArkTS, Java, Kotlin, Go, Rust, C++, **C#**, Scala, Ruby and
 Salesforce Apex) with
 AST parsing, import resolution, named bindings, call resolution, heritage
 extraction, multi-project workspace resolvers, framework-aware edges, per-language
-dynamic-hint extractors, and code-health markers. A further **13 at Good tier** (C,
+dynamic-hint extractors, and code-health markers. A further **14 at Good tier** (C, Haxe,
 Swift, PHP, Dart, Object Pascal/Delphi, COBOL, GDScript, VB.NET, Elixir, F#,
 Objective-C, Perl, Tcl) get most of that without the full health suite. COBOL resolves
 literal `CALL` and local `PERFORM` targets, and `COPY` and

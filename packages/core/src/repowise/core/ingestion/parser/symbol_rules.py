@@ -22,6 +22,7 @@ from ..extractors.visibility import (
     refine_apex_visibility,
     refine_cpp_visibility,
     refine_csharp_visibility,
+    refine_haxe_visibility,
     refine_java_visibility,
     refine_py_visibility,
     refine_ruby_visibility,
@@ -506,6 +507,9 @@ def _refine_visibility(
     # interface or annotation body, which the modifier-text fn cannot see.
     if language == "java":
         return refine_java_visibility(def_node), False
+    # Haxe: a class member is private unless it says otherwise.
+    if language == "haxe":
+        return refine_haxe_visibility(def_node), False
     # Apex: the keyword is read from the AST, where annotation text cannot
     # pass for one, and an interface member is public.
     if language == "apex":

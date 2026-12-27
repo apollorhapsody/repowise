@@ -28,6 +28,7 @@ from .dart import _extract_dart_heritage
 from .fsharp import _extract_fsharp_heritage
 from .gdscript import _extract_gdscript_heritage
 from .go import _extract_go_heritage
+from .haxe import _extract_haxe_heritage
 from .java import _extract_java_heritage
 from .kotlin import _extract_kotlin_heritage
 from .objectivec import _extract_objectivec_heritage
@@ -57,6 +58,7 @@ HERITAGE_EXTRACTORS: dict[str, Callable[..., None]] = {
     "astro": _extract_ts_js_heritage,
     "arkts": _extract_ts_js_heritage,
     "java": _extract_java_heritage,
+    "haxe": _extract_haxe_heritage,
     "apex": _extract_apex_heritage,
     "go": _extract_go_heritage,
     "rust": _extract_rust_heritage,

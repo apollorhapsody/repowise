@@ -233,6 +233,8 @@ _PARTIAL = {
     "lean",
     "erlang",
     "fsharp",
+    # Class-path module files; needs a grammar that is not on PyPI.
+    "haxe",
     # dbt ref()/source() lineage (model-name index gated on dbt_project.yml).
     "sql",
     # source ./lib.sh + $SCRIPT_DIR / dirname idioms.
